@@ -1,0 +1,40 @@
+{
+  "name": "Kitchen Command Center",
+  "short_name": "Kitchen Cmd",
+  "description": "A digital workspace for home bakers to manage orders efficiently",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#EC4899",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "New Order",
+      "short_name": "Order",
+      "description": "Create a new order",
+      "url": "/?action=new-order"
+    },
+    {
+      "name": "Analytics",
+      "short_name": "Stats",
+      "description": "View analytics",
+      "url": "/?view=analytics"
+    }
+  ]
+}

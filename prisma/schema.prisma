@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String?
+  email     String?
+  instagram String?
+  whatsapp  String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CakePreset {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  basePrice   Float
+  sizes       String
+  flavors     String
+  isActive    Boolean  @default(true)
+  orders      Order[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id            String   @id @default(uuid())
+  customerId    String
+  customer      Customer @relation(fields: [customerId], references: [id])
+  cakePresetId  String?
+  cakePreset    CakePreset? @relation(fields: [cakePresetId], references: [id])
+  cakeName      String
+  cakeSize      String
+  cakeFlavor    String
+  customMessage String?
+  quantity      Int      @default(1)
+  price         Float
+  isPaid        Boolean  @default(false)
+  paymentPhoto  String?
+  status        String   @default("PENDING")
+  priority      String   @default("NORMAL")
+  pickupDate    DateTime
+  pickupTime    String?
+  notes         String?
+  source        String   @default("WHATSAPP")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
